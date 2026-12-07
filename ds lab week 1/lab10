@@ -1,0 +1,173 @@
+
+#include <iostream>
+#include <queue>
+#include <string>
+using namespace std;
+
+// Structure for Patient
+struct Patient {
+    int id;
+    string name;
+    int age;
+    string condition;
+    int priority;
+};
+
+// Compare function for Priority Queue
+struct Compare {
+    bool operator()(Patient a, Patient b) {
+        return a.priority > b.priority;
+    }
+};
+
+class Hospital {
+
+    priority_queue<Patient, vector<Patient>, Compare> pq;
+
+public:
+
+    // Register Patient
+    void registerPatient() {
+
+        Patient p;
+
+        cout << "\nEnter Patient ID: ";
+        cin >> p.id;
+
+        cout << "Enter Patient Name: ";
+        cin >> p.name;
+
+        cout << "Enter Patient Age: ";
+        cin >> p.age;
+
+        cout << "\nSelect Patient Condition:" << endl;
+        cout << "1. Critical" << endl;
+        cout << "2. Serious" << endl;
+        cout << "3. Moderate" << endl;
+        cout << "4. Normal" << endl;
+
+        int choice;
+        cout << "Enter Choice: ";
+        cin >> choice;
+
+        switch (choice) {
+
+            case 1:
+                p.condition = "Critical";
+                p.priority = 1;
+                break;
+
+            case 2:
+                p.condition = "Serious";
+                p.priority = 2;
+                break;
+
+            case 3:
+                p.condition = "Moderate";
+                p.priority = 3;
+                break;
+
+            case 4:
+                p.condition = "Normal";
+                p.priority = 4;
+                break;
+
+            default:
+                cout << "Invalid Choice!" << endl;
+                return;
+        }
+
+        pq.push(p);
+
+        cout << "\nPatient Registered Successfully!" << endl;
+    }
+
+    // Display Patients according to Priority
+    void displayPatients() {
+
+        if (pq.empty()) {
+            cout << "\nNo Patients Registered!" << endl;
+            return;
+        }
+
+        priority_queue<Patient, vector<Patient>, Compare> temp = pq;
+
+        cout << "\n--- Registered Patients ---" << endl;
+
+        while (!temp.empty()) {
+
+            Patient p = temp.top();
+            temp.pop();
+
+            cout << "\nPatient ID: " << p.id;
+            cout << "\nName: " << p.name;
+            cout << "\nAge: " << p.age;
+            cout << "\nCondition: " << p.condition;
+            cout << "\nPriority: " << p.priority << endl;
+        }
+    }
+
+    // Treat Highest Priority Patient
+    void treatPatient() {
+
+        if (pq.empty()) {
+            cout << "\nNo Patients Available!" << endl;
+            return;
+        }
+
+        Patient p = pq.top();
+        pq.pop();
+
+        cout << "\n--- Patient Being Treated ---" << endl;
+
+        cout << "Patient ID: " << p.id << endl;
+        cout << "Name: " << p.name << endl;
+        cout << "Condition: " << p.condition << endl;
+
+        cout << "\nPatient Treated Successfully!" << endl;
+    }
+};
+
+int main() {
+
+    Hospital h;
+    int choice;
+
+    do {
+
+        cout << "\n===== HOSPITAL REGISTRATION SYSTEM =====" << endl;
+
+        cout << "1. Register Patient" << endl;
+        cout << "2. Display All Patients" << endl;
+        cout << "3. Treat Patient" << endl;
+        cout << "4. Exit" << endl;
+
+        cout << "\nEnter Your Choice: ";
+        cin >> choice;
+
+        switch (choice) {
+
+            case 1:
+                h.registerPatient();
+                break;
+
+            case 2:
+                h.displayPatients();
+                break;
+
+            case 3:
+                h.treatPatient();
+                break;
+
+            case 4:
+                cout << "\nExiting Hospital System..." << endl;
+                break;
+
+            default:
+                cout << "\nInvalid Choice!" << endl;
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
